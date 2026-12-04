@@ -19,6 +19,7 @@ Pi and other agents do not show the `nbd:` prefix.
 
 | Skill | What it does |
 |---|---|
+| `close-the-loop` | Runs an investigation or a bug fix to a checked result: each claim is Verified, Refuted, or Blocked, with a tested proposed fix. |
 | `implement-ticket` | Builds a ticket end to end, from the blocker check to a PR with green checks. |
 | `pr-comments` | Addresses pull request review comments and resolves the AI reviewer threads. |
 | `scaffold` | Walks you through installing [Ponytail](https://github.com/DietrichGebert/ponytail), [Matt Pocock's skills](https://github.com/mattpocock/skills), and/or [CodeGraph](https://github.com/colbymchenry/codegraph) into the current project. |

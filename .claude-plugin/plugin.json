@@ -8,6 +8,7 @@
   "repository": "https://github.com/K-log/skills",
   "license": "MIT",
   "skills": [
+    "./skills/engineering/close-the-loop",
     "./skills/engineering/implement-ticket",
     "./skills/engineering/pr-comments",
     "./skills/engineering/scaffold",
