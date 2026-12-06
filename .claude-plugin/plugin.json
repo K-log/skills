@@ -9,7 +9,9 @@
   "license": "MIT",
   "skills": [
     "./skills/engineering/close-the-loop",
+    "./skills/engineering/complete-task",
     "./skills/engineering/implement-ticket",
+    "./skills/engineering/new-task",
     "./skills/engineering/pr-comments",
     "./skills/engineering/scaffold",
     "./skills/engineering/spec-diff",
