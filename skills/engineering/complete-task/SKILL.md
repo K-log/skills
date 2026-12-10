@@ -1,16 +1,16 @@
 ---
 name: complete-task
-description: Complete or clean up a long-running task - choose which worktrees and branches to remove, check for open sessions and unarchived OpenSpec changes, then archive the task file. Use only when the human asks to complete, finish, close, archive, or clean up a task, or invokes /complete-task.
+description: Complete or clean up a long-running task - choose which worktrees and branches to remove, check for open sessions and unarchived OpenSpec changes, then archive the task file. Use when the human names a task as completed, asks to complete, finish, close, archive, or clean up a task (for example "merged, clean up"), or invokes /complete-task.
 ---
 
-Complete a task with the tool `~/dotfiles/agents/tools/task.mjs`. A task is a work file in `~/dotfiles/agents/work/` with a `---` header. See `~/dotfiles/agents/tools/README.md`.
+Complete a task with the tool `~/dotfiles/agents/tools/task.mjs`. A task is a work file in `~/agent-notes/work/` with a `---` header. See `~/dotfiles/agents/tools/README.md`.
 
-Only a human completes a task. If no human answers your questions, stop and change nothing.
+The message of the human that names the task as completed, or asks for its cleanup, is the confirmation for each row that the tool marks as safe (`preselected: true`: merged, clean, no open session). Ask the human only about each other row. If a question has no answer, stop and change nothing.
 
 ## Rules
 
 - Run the tool by its absolute path: `node ~/dotfiles/agents/tools/task.mjs`. Do not run it from inside a worktree that the human can select. Use `~/dotfiles` as the working folder.
-- Never pass `--confirmed` until the human has seen the final list and said yes in this session.
+- Pass `--confirmed` only for rows that the human confirmed in this session: the safe rows by the message that asked for the cleanup, and each other row by its own yes.
 - Never close a terminal or agent session for the human. Name each open session, and ask the human to close it.
 - Never use `rm`, `git worktree remove --force`, or `git branch -D` yourself. The tool removes a worktree with the tool of its owner, and uses `-D` only for a branch that the human confirmed.
 - Write each task id with its title.
