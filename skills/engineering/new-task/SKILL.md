@@ -14,6 +14,6 @@ A task is one unit of work, for example one ticket, with a row for each branch. 
 3. Open the file. Fill the Goal, the Projects table (project, branch, worktree), and the Next step. Set `openspec` in the header to the names of the OpenSpec changes, or leave it empty.
 4. Write no secrets. Name where a secret is kept.
 5. Run `node ~/dotfiles/agents/tools/task.mjs list` and check that the task shows with the title.
-6. Tell the human the task id, the file path, and that the task stays on the board until it is completed with the `complete-task` skill.
+6. Tell the human the task id, the file path, and that the task stays on the board until the `complete-task` skill completes it.
 
-Do not delete the file. Do not set `status: complete`. To pause or resume, run `node ~/dotfiles/agents/tools/task.mjs status <id> paused|active`. After the last merge of the task, set `status <id> done`: the task then waits for its cleanup.
+Do not delete the file. Do not set `status: complete`. To pause or resume, run `node ~/dotfiles/agents/tools/task.mjs status <id> paused|active`. After the last merge of the task, or when the human says that the work is merged or done, run `node ~/dotfiles/agents/tools/task.mjs status <id> done` with no question: the task then waits for its cleanup.

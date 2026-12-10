@@ -20,7 +20,7 @@ Pi and other agents do not show the `nbd:` prefix.
 | Skill | What it does |
 |---|---|
 | `close-the-loop` | Runs an investigation or a bug fix to a checked result: each claim is Verified, Refuted, or Blocked, with a tested proposed fix. |
-| `complete-task` | Completes or cleans up a long-running task: you pick the worktrees and branches to remove, and the task file is archived. Needs `~/dotfiles/agents/tools/task.mjs`. |
+| `complete-task` | Completes or cleans up a long-running task: it removes the merged and clean worktrees and branches, asks about the others, and archives the task file. Needs `~/dotfiles/agents/tools/task.mjs`. |
 | `implement-ticket` | Builds a ticket end to end, from the blocker check to a PR with green checks. |
 | `new-task` | Makes a long-running task file in `~/agent-notes/work/`. Needs `~/dotfiles/agents/tools/task.mjs`. |
 | `pr-comments` | Addresses pull request review comments and resolves the AI reviewer threads. |

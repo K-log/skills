@@ -5,12 +5,14 @@ description: Complete or clean up a long-running task - choose which worktrees a
 
 Complete a task with the tool `~/dotfiles/agents/tools/task.mjs`. A task is a work file in `~/agent-notes/work/` with a `---` header. See `~/dotfiles/agents/tools/README.md`.
 
-The message of the human that names the task as completed, or asks for its cleanup, is the confirmation for each row that the tool marks as safe (`preselected: true`: merged, clean, no open session). Ask the human only about each other row. If a question has no answer, stop and change nothing.
+The tool marks a row as safe with `preselected: true`: the branch is merged, clean, and pushed. The message that asks to complete or clean the task confirms each safe row. Ask the human only about each other row. If a question has no answer, stop and change nothing.
+
+Complete only a task that the human named in this session. Do not complete a task only because its status is `done`. A message that names the task as completed ("merged, clean up") means complete. A message that asks only for a cleanup means cleanup.
 
 ## Rules
 
 - Run the tool by its absolute path: `node ~/dotfiles/agents/tools/task.mjs`. Do not run it from inside a worktree that the human can select. Use `~/dotfiles` as the working folder.
-- Pass `--confirmed` only for rows that the human confirmed in this session: the safe rows by the message that asked for the cleanup, and each other row by its own yes.
+- Put in the selection only the safe rows and the rows that the human confirmed. Then pass `--confirmed`.
 - Never close a terminal or agent session for the human. Name each open session, and ask the human to close it.
 - Never use `rm`, `git worktree remove --force`, or `git branch -D` yourself. The tool removes a worktree with the tool of its owner, and uses `-D` only for a branch that the human confirmed.
 - Write each task id with its title.
@@ -22,11 +24,11 @@ The message of the human that names the task as completed, or asks for its clean
 3. If `openSessions` is not empty, show each one (address, agent, folder, why). Tell the human to close them, then run step 2 again. Do not go on until the list is empty.
 4. If `sessionsAvailable` is false, `hc` is missing. Ask the human to confirm that no terminal uses the selected folders. Add `--sessions-confirmed` only after a yes.
 5. If `unarchivedChanges` is not empty, ask for each change: archive it first with `/openspec-archive-change <name>`, or abandon it. If the human abandons, set `abandonOpenspec` to true in the selection.
-6. Show each row: project, kind (worktree or branch), branch, path, and state. Rows with `preselected: true` start selected. Rows with `selectable: false` cannot be selected. Ask which rows to remove. Use the question tool, or a numbered list. The human can select none, and then only the task file is archived.
+6. Show each row: project, kind (worktree or branch), branch, path, and state. Rows with `preselected: true` are selected, with no question. Rows with `selectable: false` cannot be selected. If other selectable rows exist, ask which of them to remove. Use the question tool, or a numbered list. The human can select none, and then only the task file is archived.
 7. For a selected branch row that is not merged, ask again for that branch alone. Add its row id to `forceBranches` only after a yes.
-8. Ask whether to complete the task (remove the rows and archive the file) or only clean up (remove the rows and keep the task active).
+8. If the message of the human does not show complete or cleanup, ask whether to complete the task (remove the rows and archive the file) or only clean up (remove the rows and keep the task active).
 9. Write the selection to a file outside every repo, for example in the scratch folder: `{ "rows": ["<row id>"], "forceBranches": [], "abandonOpenspec": false }`.
-10. Show the final list in plain words: what is removed, what stays, and where the file goes. Ask for a last yes.
+10. Show the final list in plain words: what is removed, what stays, and where the file goes. If you asked a question in steps 4 to 8, ask for a last yes. Else, go on.
 11. Run `node ~/dotfiles/agents/tools/task.mjs complete --task <id> --selection <file> --confirmed`. For a clean up, use `cleanup` in place of `complete`.
 12. Report the result from the JSON: `removed`, `branchesDeleted`, `blocked`, `leftovers`, `errors`, `archived`.
 
